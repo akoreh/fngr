@@ -82,7 +82,7 @@
     "format:check": "prettier --check src/ tests/ e2e/",
     "docs": "vitepress dev docs-site",
     "docs:build": "vitepress build docs-site",
-    "prepare": "husky"
+    "prepare": "node .husky/install.mjs"
   },
   "size-limit": [
     {
