@@ -22,6 +22,18 @@ class LongPressHostComponent {
   }
 }
 
+@Component({
+  template: `<div fngr fngrLongPress [longpressDuration]="200" (longpress)="onLongPress($event)"></div>`,
+  standalone: true,
+  imports: [FngrDirective, FngrLongPressDirective],
+})
+class LongPressDurationHostComponent {
+  pressEvent?: LongPressEvent;
+  onLongPress(e: LongPressEvent): void {
+    this.pressEvent = e;
+  }
+}
+
 describe('FngrLongPressDirective', () => {
   it('should emit longpress after hold and longpressup on release', fakeAsync(() => {
     const fixture = TestBed.createComponent(LongPressHostComponent);
@@ -39,6 +51,22 @@ describe('FngrLongPressDirective', () => {
     expect(fixture.componentInstance.upEvent).toBeDefined();
     expect(fixture.componentInstance.upEvent!.type).toBe('longpressup');
 
+    fixture.destroy();
+  }));
+
+  it('should forward duration option to the recognizer', fakeAsync(() => {
+    const fixture = TestBed.createComponent(LongPressDurationHostComponent);
+    fixture.detectChanges();
+    const el = fixture.nativeElement.querySelector('div') as HTMLElement;
+
+    fire(el, 'pointerdown', { clientX: 10, clientY: 10 });
+    tick(200);
+
+    // Should fire after 200ms (custom duration), not the default 500ms
+    expect(fixture.componentInstance.pressEvent).toBeDefined();
+    expect(fixture.componentInstance.pressEvent!.type).toBe('longpress');
+
+    fire(el, 'pointerup', { clientX: 10, clientY: 10 });
     fixture.destroy();
   }));
 

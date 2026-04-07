@@ -18,6 +18,18 @@ class DoubleTapHostComponent {
   }
 }
 
+@Component({
+  template: `<div fngr fngrDoubleTap [doubletapThreshold]="50" (doubletap)="onDoubleTap($event)"></div>`,
+  standalone: true,
+  imports: [FngrDirective, FngrDoubleTapDirective],
+})
+class DoubleTapThresholdHostComponent {
+  lastEvent?: DoubleTapEvent;
+  onDoubleTap(e: DoubleTapEvent): void {
+    this.lastEvent = e;
+  }
+}
+
 describe('FngrDoubleTapDirective', () => {
   it('should emit doubletap on two quick taps', () => {
     const fixture = TestBed.createComponent(DoubleTapHostComponent);
@@ -31,6 +43,22 @@ describe('FngrDoubleTapDirective', () => {
     // Second tap
     fire(el, 'pointerdown', { clientX: 10, clientY: 10 });
     fire(el, 'pointerup', { clientX: 10, clientY: 10 });
+
+    expect(fixture.componentInstance.lastEvent).toBeDefined();
+    expect(fixture.componentInstance.lastEvent!.type).toBe('doubletap');
+  });
+
+  it('should forward threshold option to the recognizer', () => {
+    const fixture = TestBed.createComponent(DoubleTapThresholdHostComponent);
+    fixture.detectChanges();
+    const el = fixture.nativeElement.querySelector('div') as HTMLElement;
+
+    // Two taps 30px apart — exceeds default threshold (10) but within custom threshold (50)
+    fire(el, 'pointerdown', { clientX: 10, clientY: 10 });
+    fire(el, 'pointerup', { clientX: 10, clientY: 10 });
+
+    fire(el, 'pointerdown', { clientX: 40, clientY: 10 });
+    fire(el, 'pointerup', { clientX: 40, clientY: 10 });
 
     expect(fixture.componentInstance.lastEvent).toBeDefined();
     expect(fixture.componentInstance.lastEvent!.type).toBe('doubletap');

@@ -26,6 +26,18 @@ class RotateHostComponent {
   }
 }
 
+@Component({
+  template: `<div fngr fngrRotate [rotateThreshold]="10" (rotatestart)="onStart($event)"></div>`,
+  standalone: true,
+  imports: [FngrDirective, FngrRotateDirective],
+})
+class RotateThresholdHostComponent {
+  startEvent?: RotateEvent;
+  onStart(e: RotateEvent): void {
+    this.startEvent = e;
+  }
+}
+
 describe('FngrRotateDirective', () => {
   it('should emit rotatestart, rotatemove, rotateend lifecycle', () => {
     const fixture = TestBed.createComponent(RotateHostComponent);
@@ -51,6 +63,27 @@ describe('FngrRotateDirective', () => {
     expect(fixture.componentInstance.moveEvent!.type).toBe('rotatemove');
     expect(fixture.componentInstance.endEvent).toBeDefined();
     expect(fixture.componentInstance.endEvent!.type).toBe('rotateend');
+  });
+
+  it('should forward threshold option to the recognizer', () => {
+    const fixture = TestBed.createComponent(RotateThresholdHostComponent);
+    fixture.detectChanges();
+    const el = fixture.nativeElement.querySelector('div') as HTMLElement;
+
+    // Two pointers down horizontally: angle = atan2(0, 100) = 0°
+    fire(el, 'pointerdown', { pointerId: 1, clientX: 100, clientY: 100, isPrimary: true });
+    fire(el, 'pointerdown', { pointerId: 2, clientX: 200, clientY: 100, isPrimary: false });
+
+    // Small rotation: pointer 2 to (200, 110) → angle ≈ 5.7° (< threshold 10°)
+    fire(el, 'pointermove', { pointerId: 2, clientX: 200, clientY: 110, isPrimary: false });
+
+    expect(fixture.componentInstance.startEvent).toBeUndefined();
+
+    // Larger rotation: pointer 2 to (200, 140) → angle ≈ 21.8° cumulative > threshold 10°
+    fire(el, 'pointermove', { pointerId: 2, clientX: 200, clientY: 140, isPrimary: false });
+
+    expect(fixture.componentInstance.startEvent).toBeDefined();
+    expect(fixture.componentInstance.startEvent!.type).toBe('rotatestart');
   });
 
   it('should remove recognizer on destroy', () => {
