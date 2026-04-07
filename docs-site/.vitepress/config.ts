@@ -25,6 +25,7 @@ export default defineConfig({
       { text: 'Getting Started', link: '/getting-started' },
       { text: 'Guides', link: '/guides/state-machine' },
       { text: 'API', link: '/api/tap' },
+      { text: 'Angular', link: '/angular/' },
     ],
     sidebar: [
       {
@@ -56,6 +57,20 @@ export default defineConfig({
           { text: 'Arbitrator', link: '/api/arbitrator' },
           { text: 'PointerTracker', link: '/api/pointer-tracker' },
           { text: 'Types', link: '/api/types' },
+        ],
+      },
+      {
+        text: 'Angular',
+        items: [
+          { text: 'Overview', link: '/angular/' },
+          { text: 'FngrDirective', link: '/angular/fngr' },
+          { text: 'FngrTapDirective', link: '/angular/tap' },
+          { text: 'FngrDoubleTapDirective', link: '/angular/doubletap' },
+          { text: 'FngrLongPressDirective', link: '/angular/longpress' },
+          { text: 'FngrSwipeDirective', link: '/angular/swipe' },
+          { text: 'FngrPanDirective', link: '/angular/pan' },
+          { text: 'FngrPinchDirective', link: '/angular/pinch' },
+          { text: 'FngrRotateDirective', link: '/angular/rotate' },
         ],
       },
       {

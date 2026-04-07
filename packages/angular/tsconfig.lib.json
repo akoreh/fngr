@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "outDir": "../../dist/fngr-angular",
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "rootDir": "src",
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM"],
+    "strict": true,
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "baseUrl": ".",
+    "paths": {
+      "fngr": ["../../dist/index.d.ts"],
+      "fngr/tap": ["../../dist/recognizers/tap.d.ts"],
+      "fngr/doubletap": ["../../dist/recognizers/doubletap.d.ts"],
+      "fngr/longpress": ["../../dist/recognizers/longpress.d.ts"],
+      "fngr/swipe": ["../../dist/recognizers/swipe.d.ts"],
+      "fngr/pan": ["../../dist/recognizers/pan.d.ts"],
+      "fngr/pinch": ["../../dist/recognizers/pinch.d.ts"],
+      "fngr/rotate": ["../../dist/recognizers/rotate.d.ts"]
+    }
+  },
+  "angularCompilerOptions": {
+    "compilationMode": "partial"
+  },
+  "include": ["src"]
+}
