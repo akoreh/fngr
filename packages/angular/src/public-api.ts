@@ -1,1 +1,1 @@
-// Directives will be exported here as they are implemented.
+export { FngrDirective } from './lib/fngr.directive';
