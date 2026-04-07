@@ -28,7 +28,7 @@
     "zone.js": "~0.15.0"
   },
   "scripts": {
-    "build": "ng-packagr -p ng-package.json",
+    "build": "ng-packagr -p ng-package.json -c tsconfig.lib.json",
     "test": "jest"
   }
 }
