@@ -20,8 +20,8 @@ With options:
 <div
   fngr
   fngrDoubleTap
-  [doubletapThreshold]="15"
-  [doubletapInterval]="400"
+  doubletapThreshold="15"
+  doubletapInterval="400"
   (doubletap)="onDoubleTap($event)"
 >
   Double-tap me

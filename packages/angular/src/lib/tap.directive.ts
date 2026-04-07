@@ -8,6 +8,7 @@ import {
   Output,
   SimpleChanges,
   inject,
+  numberAttribute,
 } from '@angular/core';
 import { TapRecognizer } from 'fngr/tap';
 import type { TapEvent, BaseRecognizer } from 'fngr';
@@ -22,8 +23,8 @@ export class FngrTapDirective implements OnInit, OnChanges, OnDestroy {
   private fngr = inject(FngrDirective);
   recognizer!: TapRecognizer;
 
-  @Input() tapThreshold?: number;
-  @Input() tapInterval?: number;
+  @Input({ transform: numberAttribute }) tapThreshold?: number;
+  @Input({ transform: numberAttribute }) tapInterval?: number;
 
   @Input() tapRequireFailureOf?: BaseRecognizer<any>;
   @Input() tapAllowSimultaneous?: BaseRecognizer<any>;

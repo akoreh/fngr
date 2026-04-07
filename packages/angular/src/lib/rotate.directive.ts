@@ -8,6 +8,7 @@ import {
   Output,
   SimpleChanges,
   inject,
+  numberAttribute,
 } from '@angular/core';
 import { RotateRecognizer } from 'fngr/rotate';
 import type { RotateEvent, BaseRecognizer } from 'fngr';
@@ -22,7 +23,7 @@ export class FngrRotateDirective implements OnInit, OnChanges, OnDestroy {
   private fngr = inject(FngrDirective);
   recognizer!: RotateRecognizer;
 
-  @Input() rotateThreshold?: number;
+  @Input({ transform: numberAttribute }) rotateThreshold?: number;
 
   @Input() rotateRequireFailureOf?: BaseRecognizer<any>;
   @Input() rotateAllowSimultaneous?: BaseRecognizer<any>;

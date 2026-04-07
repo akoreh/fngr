@@ -8,6 +8,7 @@ import {
   Output,
   SimpleChanges,
   inject,
+  numberAttribute,
 } from '@angular/core';
 import { SwipeRecognizer } from 'fngr/swipe';
 import type { SwipeEvent, BaseRecognizer, DirectionFilter } from 'fngr';
@@ -22,8 +23,8 @@ export class FngrSwipeDirective implements OnInit, OnChanges, OnDestroy {
   private fngr = inject(FngrDirective);
   recognizer!: SwipeRecognizer;
 
-  @Input() swipeThreshold?: number;
-  @Input() swipeVelocity?: number;
+  @Input({ transform: numberAttribute }) swipeThreshold?: number;
+  @Input({ transform: numberAttribute }) swipeVelocity?: number;
   @Input() swipeDirection?: DirectionFilter;
 
   @Input() swipeRequireFailureOf?: BaseRecognizer<any>;

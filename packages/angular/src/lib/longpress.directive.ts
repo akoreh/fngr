@@ -8,6 +8,7 @@ import {
   Output,
   SimpleChanges,
   inject,
+  numberAttribute,
 } from '@angular/core';
 import { LongPressRecognizer } from 'fngr/longpress';
 import type { LongPressEvent, BaseRecognizer } from 'fngr';
@@ -22,8 +23,8 @@ export class FngrLongPressDirective implements OnInit, OnChanges, OnDestroy {
   private fngr = inject(FngrDirective);
   recognizer!: LongPressRecognizer;
 
-  @Input() longpressThreshold?: number;
-  @Input() longpressDuration?: number;
+  @Input({ transform: numberAttribute }) longpressThreshold?: number;
+  @Input({ transform: numberAttribute }) longpressDuration?: number;
 
   @Input() longpressRequireFailureOf?: BaseRecognizer<any>;
   @Input() longpressAllowSimultaneous?: BaseRecognizer<any>;

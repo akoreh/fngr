@@ -8,6 +8,7 @@ import {
   Output,
   SimpleChanges,
   inject,
+  numberAttribute,
 } from '@angular/core';
 import { PinchRecognizer } from 'fngr/pinch';
 import type { PinchEvent, BaseRecognizer } from 'fngr';
@@ -22,7 +23,7 @@ export class FngrPinchDirective implements OnInit, OnChanges, OnDestroy {
   private fngr = inject(FngrDirective);
   recognizer!: PinchRecognizer;
 
-  @Input() pinchThreshold?: number;
+  @Input({ transform: numberAttribute }) pinchThreshold?: number;
 
   @Input() pinchRequireFailureOf?: BaseRecognizer<any>;
   @Input() pinchAllowSimultaneous?: BaseRecognizer<any>;

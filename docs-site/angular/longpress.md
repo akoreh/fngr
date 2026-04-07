@@ -20,8 +20,8 @@ With options:
 <div
   fngr
   fngrLongPress
-  [longpressThreshold]="5"
-  [longpressDuration]="800"
+  longpressThreshold="5"
+  longpressDuration="800"
   (longpress)="onHold($event)"
   (longpressup)="onRelease($event)"
 >

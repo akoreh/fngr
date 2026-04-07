@@ -8,6 +8,7 @@ import {
   Output,
   SimpleChanges,
   inject,
+  numberAttribute,
 } from '@angular/core';
 import { PanRecognizer } from 'fngr/pan';
 import type { PanEvent, BaseRecognizer, DirectionFilter } from 'fngr';
@@ -22,7 +23,7 @@ export class FngrPanDirective implements OnInit, OnChanges, OnDestroy {
   private fngr = inject(FngrDirective);
   recognizer!: PanRecognizer;
 
-  @Input() panThreshold?: number;
+  @Input({ transform: numberAttribute }) panThreshold?: number;
   @Input() panDirection?: DirectionFilter;
 
   @Input() panRequireFailureOf?: BaseRecognizer<any>;

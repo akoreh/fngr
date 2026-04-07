@@ -17,7 +17,7 @@ import { FngrDirective, FngrTapDirective } from 'fngr-angular';
 With options:
 
 ```html
-<div fngr fngrTap [tapThreshold]="15" [tapInterval]="300" (tap)="onTap($event)">Tap me</div>
+<div fngr fngrTap tapThreshold="15" tapInterval="300" (tap)="onTap($event)">Tap me</div>
 ```
 
 ## Selector

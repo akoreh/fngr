@@ -25,7 +25,7 @@ import { FngrDirective, FngrRotateDirective } from 'fngr-angular';
 With options:
 
 ```html
-<div fngr fngrRotate [rotateThreshold]="5" (rotatemove)="onRotate($event)">Rotate to transform</div>
+<div fngr fngrRotate rotateThreshold="5" (rotatemove)="onRotate($event)">Rotate to transform</div>
 ```
 
 ## Selector

@@ -22,8 +22,8 @@ With options:
 <div
   fngr
   fngrPan
-  [panThreshold]="15"
-  [panDirection]="'horizontal'"
+  panThreshold="15"
+  panDirection="horizontal"
   (panstart)="onStart($event)"
   (panmove)="onMove($event)"
   (panend)="onEnd($event)"

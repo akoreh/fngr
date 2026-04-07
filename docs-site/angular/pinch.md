@@ -25,7 +25,7 @@ import { FngrDirective, FngrPinchDirective } from 'fngr-angular';
 With options:
 
 ```html
-<div fngr fngrPinch [pinchThreshold]="0.1" (pinchmove)="onPinch($event)">Pinch to zoom</div>
+<div fngr fngrPinch pinchThreshold="0.1" (pinchmove)="onPinch($event)">Pinch to zoom</div>
 ```
 
 ## Selector

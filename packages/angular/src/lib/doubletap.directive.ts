@@ -8,6 +8,7 @@ import {
   Output,
   SimpleChanges,
   inject,
+  numberAttribute,
 } from '@angular/core';
 import { DoubleTapRecognizer } from 'fngr/doubletap';
 import type { DoubleTapEvent, BaseRecognizer } from 'fngr';
@@ -22,8 +23,8 @@ export class FngrDoubleTapDirective implements OnInit, OnChanges, OnDestroy {
   private fngr = inject(FngrDirective);
   recognizer!: DoubleTapRecognizer;
 
-  @Input() doubletapThreshold?: number;
-  @Input() doubletapInterval?: number;
+  @Input({ transform: numberAttribute }) doubletapThreshold?: number;
+  @Input({ transform: numberAttribute }) doubletapInterval?: number;
 
   @Input() doubletapRequireFailureOf?: BaseRecognizer<any>;
   @Input() doubletapAllowSimultaneous?: BaseRecognizer<any>;

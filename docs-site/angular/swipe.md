@@ -20,9 +20,9 @@ With options:
 <div
   fngr
   fngrSwipe
-  [swipeThreshold]="50"
-  [swipeVelocity]="0.5"
-  [swipeDirection]="'horizontal'"
+  swipeThreshold="50"
+  swipeVelocity="0.5"
+  swipeDirection="horizontal"
   (swipe)="onSwipe($event)"
 >
   Swipe horizontally
