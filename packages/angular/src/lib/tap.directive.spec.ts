@@ -19,12 +19,15 @@ class TapHostComponent {
 }
 
 @Component({
-  template: `<div fngr fngrTap [tapThreshold]="5" [tapInterval]="100"></div>`,
+  template: `<div fngr fngrTap [tapThreshold]="5" (tap)="onTap($event)"></div>`,
   standalone: true,
   imports: [FngrDirective, FngrTapDirective],
 })
 class TapOptionsHostComponent {
-  @ViewChild(FngrTapDirective) directive!: FngrTapDirective;
+  lastEvent?: TapEvent;
+  onTap(e: TapEvent): void {
+    this.lastEvent = e;
+  }
 }
 
 @Component({
@@ -47,12 +50,27 @@ describe('FngrTapDirective', () => {
     expect(fixture.componentInstance.lastEvent!.type).toBe('tap');
   });
 
-  it('should forward options to the recognizer', () => {
+  it('should forward threshold option to recognizer', () => {
     const fixture = TestBed.createComponent(TapOptionsHostComponent);
     fixture.detectChanges();
+    const el = fixture.nativeElement.querySelector('div') as HTMLElement;
 
-    const directive = fixture.componentInstance.directive;
-    expect(directive.recognizer).toBeDefined();
+    // Move 4px — within custom threshold of 5, should still tap
+    fire(el, 'pointerdown', { clientX: 0, clientY: 0 });
+    fire(el, 'pointermove', { clientX: 4, clientY: 0 });
+    fire(el, 'pointerup', { clientX: 4, clientY: 0 });
+
+    expect(fixture.componentInstance.lastEvent).toBeDefined();
+    expect(fixture.componentInstance.lastEvent!.type).toBe('tap');
+
+    // Reset and try 6px — exceeds threshold, should NOT tap
+    fixture.componentInstance.lastEvent = undefined;
+
+    fire(el, 'pointerdown', { clientX: 0, clientY: 0 });
+    fire(el, 'pointermove', { clientX: 6, clientY: 0 });
+    fire(el, 'pointerup', { clientX: 6, clientY: 0 });
+
+    expect(fixture.componentInstance.lastEvent).toBeUndefined();
   });
 
   it('should remove recognizer on destroy', () => {
