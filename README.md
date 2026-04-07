@@ -7,6 +7,7 @@
   <a href="https://www.npmjs.com/package/fngr"><img src="https://img.shields.io/npm/v/fngr" alt="npm"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/npm/l/fngr" alt="license"></a>
   <img src="https://img.shields.io/badge/dependencies-0-brightgreen" alt="zero dependencies">
+  <a href="https://badge.socket.dev/npm/package/fngr/1.0.1"><img src="https://badge.socket.dev/npm/package/fngr/1.0.1" alt="Socket Badge"></a>
 </p>
 
 Modern gesture recognition for the web. A HammerJS replacement built on the PointerEvent API.
