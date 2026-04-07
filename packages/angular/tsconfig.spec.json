@@ -6,7 +6,14 @@
     "esModuleInterop": true,
     "baseUrl": ".",
     "paths": {
-      "fngr": ["../../dist/index.d.ts"]
+      "fngr": ["../../dist/index.d.ts"],
+      "fngr/tap": ["../../dist/recognizers/tap.d.ts"],
+      "fngr/doubletap": ["../../dist/recognizers/doubletap.d.ts"],
+      "fngr/longpress": ["../../dist/recognizers/longpress.d.ts"],
+      "fngr/swipe": ["../../dist/recognizers/swipe.d.ts"],
+      "fngr/pan": ["../../dist/recognizers/pan.d.ts"],
+      "fngr/pinch": ["../../dist/recognizers/pinch.d.ts"],
+      "fngr/rotate": ["../../dist/recognizers/rotate.d.ts"]
     }
   },
   "include": ["src"]
