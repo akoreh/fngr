@@ -5,7 +5,7 @@ Angular directives for [fngr](https://www.npmjs.com/package/fngr) gesture recogn
 ## Install
 
 ```
-npm install fngr fngr-angular
+npm install fngr-angular
 ```
 
 ## Usage

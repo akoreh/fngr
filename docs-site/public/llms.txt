@@ -414,7 +414,7 @@ After terminal states (`Recognized`, `Failed`, `Ended`, `Cancelled`), recognizer
 `fngr-angular` provides standalone Angular directives for every gesture. Install alongside the core library:
 
 ```
-npm install fngr fngr-angular
+npm install fngr-angular
 ```
 
 Add the `fngr` parent directive to an element, then attach gesture directives:

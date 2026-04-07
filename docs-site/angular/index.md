@@ -5,7 +5,7 @@
 ## Install
 
 ```sh
-npm install fngr fngr-angular
+npm install fngr-angular
 ```
 
 Requires Angular 16+ and fngr ^1.0.0.
