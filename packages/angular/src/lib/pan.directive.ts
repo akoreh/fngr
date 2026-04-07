@@ -2,9 +2,11 @@ import {
   Directive,
   EventEmitter,
   Input,
+  OnChanges,
   OnDestroy,
   OnInit,
   Output,
+  SimpleChanges,
   inject,
 } from '@angular/core';
 import { PanRecognizer } from 'fngr/pan';
@@ -16,7 +18,7 @@ import { FngrDirective } from './fngr.directive';
   standalone: true,
   exportAs: 'fngrPan',
 })
-export class FngrPanDirective implements OnInit, OnDestroy {
+export class FngrPanDirective implements OnInit, OnChanges, OnDestroy {
   private fngr = inject(FngrDirective);
   recognizer!: PanRecognizer;
 
@@ -41,14 +43,18 @@ export class FngrPanDirective implements OnInit, OnDestroy {
       onPancancel: (e) => this.pancancel.emit(e),
     });
 
-    if (this.panRequireFailureOf) {
-      this.recognizer.requireFailureOf(this.panRequireFailureOf);
-    }
-    if (this.panAllowSimultaneous) {
-      this.recognizer.allowSimultaneous(this.panAllowSimultaneous);
-    }
-
     this.fngr.managerRef.add(this.recognizer);
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (!this.recognizer) return;
+
+    if (changes['panRequireFailureOf']?.currentValue) {
+      this.recognizer.requireFailureOf(changes['panRequireFailureOf'].currentValue);
+    }
+    if (changes['panAllowSimultaneous']?.currentValue) {
+      this.recognizer.allowSimultaneous(changes['panAllowSimultaneous'].currentValue);
+    }
   }
 
   ngOnDestroy(): void {

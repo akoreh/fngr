@@ -2,9 +2,11 @@ import {
   Directive,
   EventEmitter,
   Input,
+  OnChanges,
   OnDestroy,
   OnInit,
   Output,
+  SimpleChanges,
   inject,
 } from '@angular/core';
 import { DoubleTapRecognizer } from 'fngr/doubletap';
@@ -16,7 +18,7 @@ import { FngrDirective } from './fngr.directive';
   standalone: true,
   exportAs: 'fngrDoubleTap',
 })
-export class FngrDoubleTapDirective implements OnInit, OnDestroy {
+export class FngrDoubleTapDirective implements OnInit, OnChanges, OnDestroy {
   private fngr = inject(FngrDirective);
   recognizer!: DoubleTapRecognizer;
 
@@ -35,14 +37,18 @@ export class FngrDoubleTapDirective implements OnInit, OnDestroy {
       onDoubletap: (e) => this.doubletap.emit(e),
     });
 
-    if (this.doubletapRequireFailureOf) {
-      this.recognizer.requireFailureOf(this.doubletapRequireFailureOf);
-    }
-    if (this.doubletapAllowSimultaneous) {
-      this.recognizer.allowSimultaneous(this.doubletapAllowSimultaneous);
-    }
-
     this.fngr.managerRef.add(this.recognizer);
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (!this.recognizer) return;
+
+    if (changes['doubletapRequireFailureOf']?.currentValue) {
+      this.recognizer.requireFailureOf(changes['doubletapRequireFailureOf'].currentValue);
+    }
+    if (changes['doubletapAllowSimultaneous']?.currentValue) {
+      this.recognizer.allowSimultaneous(changes['doubletapAllowSimultaneous'].currentValue);
+    }
   }
 
   ngOnDestroy(): void {

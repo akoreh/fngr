@@ -2,9 +2,11 @@ import {
   Directive,
   EventEmitter,
   Input,
+  OnChanges,
   OnDestroy,
   OnInit,
   Output,
+  SimpleChanges,
   inject,
 } from '@angular/core';
 import { SwipeRecognizer } from 'fngr/swipe';
@@ -16,7 +18,7 @@ import { FngrDirective } from './fngr.directive';
   standalone: true,
   exportAs: 'fngrSwipe',
 })
-export class FngrSwipeDirective implements OnInit, OnDestroy {
+export class FngrSwipeDirective implements OnInit, OnChanges, OnDestroy {
   private fngr = inject(FngrDirective);
   recognizer!: SwipeRecognizer;
 
@@ -37,14 +39,18 @@ export class FngrSwipeDirective implements OnInit, OnDestroy {
       onSwipe: (e) => this.swipe.emit(e),
     });
 
-    if (this.swipeRequireFailureOf) {
-      this.recognizer.requireFailureOf(this.swipeRequireFailureOf);
-    }
-    if (this.swipeAllowSimultaneous) {
-      this.recognizer.allowSimultaneous(this.swipeAllowSimultaneous);
-    }
-
     this.fngr.managerRef.add(this.recognizer);
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (!this.recognizer) return;
+
+    if (changes['swipeRequireFailureOf']?.currentValue) {
+      this.recognizer.requireFailureOf(changes['swipeRequireFailureOf'].currentValue);
+    }
+    if (changes['swipeAllowSimultaneous']?.currentValue) {
+      this.recognizer.allowSimultaneous(changes['swipeAllowSimultaneous'].currentValue);
+    }
   }
 
   ngOnDestroy(): void {

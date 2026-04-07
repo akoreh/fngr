@@ -7,10 +7,21 @@
     "rootDir": "src",
     "target": "ES2022",
     "module": "ES2022",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "lib": ["ES2022", "DOM"],
     "experimentalDecorators": true,
-    "useDefineForClassFields": false
+    "useDefineForClassFields": false,
+    "baseUrl": ".",
+    "paths": {
+      "fngr": ["../../dist/index.d.ts"],
+      "fngr/tap": ["../../dist/recognizers/tap.d.ts"],
+      "fngr/doubletap": ["../../dist/recognizers/doubletap.d.ts"],
+      "fngr/longpress": ["../../dist/recognizers/longpress.d.ts"],
+      "fngr/swipe": ["../../dist/recognizers/swipe.d.ts"],
+      "fngr/pan": ["../../dist/recognizers/pan.d.ts"],
+      "fngr/pinch": ["../../dist/recognizers/pinch.d.ts"],
+      "fngr/rotate": ["../../dist/recognizers/rotate.d.ts"]
+    }
   },
   "angularCompilerOptions": {
     "compilationMode": "partial"

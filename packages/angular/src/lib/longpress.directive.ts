@@ -2,9 +2,11 @@ import {
   Directive,
   EventEmitter,
   Input,
+  OnChanges,
   OnDestroy,
   OnInit,
   Output,
+  SimpleChanges,
   inject,
 } from '@angular/core';
 import { LongPressRecognizer } from 'fngr/longpress';
@@ -16,7 +18,7 @@ import { FngrDirective } from './fngr.directive';
   standalone: true,
   exportAs: 'fngrLongPress',
 })
-export class FngrLongPressDirective implements OnInit, OnDestroy {
+export class FngrLongPressDirective implements OnInit, OnChanges, OnDestroy {
   private fngr = inject(FngrDirective);
   recognizer!: LongPressRecognizer;
 
@@ -37,14 +39,18 @@ export class FngrLongPressDirective implements OnInit, OnDestroy {
       onLongpressup: (e) => this.longpressup.emit(e),
     });
 
-    if (this.longpressRequireFailureOf) {
-      this.recognizer.requireFailureOf(this.longpressRequireFailureOf);
-    }
-    if (this.longpressAllowSimultaneous) {
-      this.recognizer.allowSimultaneous(this.longpressAllowSimultaneous);
-    }
-
     this.fngr.managerRef.add(this.recognizer);
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (!this.recognizer) return;
+
+    if (changes['longpressRequireFailureOf']?.currentValue) {
+      this.recognizer.requireFailureOf(changes['longpressRequireFailureOf'].currentValue);
+    }
+    if (changes['longpressAllowSimultaneous']?.currentValue) {
+      this.recognizer.allowSimultaneous(changes['longpressAllowSimultaneous'].currentValue);
+    }
   }
 
   ngOnDestroy(): void {

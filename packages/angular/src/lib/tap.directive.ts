@@ -2,9 +2,11 @@ import {
   Directive,
   EventEmitter,
   Input,
+  OnChanges,
   OnDestroy,
   OnInit,
   Output,
+  SimpleChanges,
   inject,
 } from '@angular/core';
 import { TapRecognizer } from 'fngr/tap';
@@ -16,7 +18,7 @@ import { FngrDirective } from './fngr.directive';
   standalone: true,
   exportAs: 'fngrTap',
 })
-export class FngrTapDirective implements OnInit, OnDestroy {
+export class FngrTapDirective implements OnInit, OnChanges, OnDestroy {
   private fngr = inject(FngrDirective);
   recognizer!: TapRecognizer;
 
@@ -35,14 +37,18 @@ export class FngrTapDirective implements OnInit, OnDestroy {
       onTap: (e) => this.tap.emit(e),
     });
 
-    if (this.tapRequireFailureOf) {
-      this.recognizer.requireFailureOf(this.tapRequireFailureOf);
-    }
-    if (this.tapAllowSimultaneous) {
-      this.recognizer.allowSimultaneous(this.tapAllowSimultaneous);
-    }
-
     this.fngr.managerRef.add(this.recognizer);
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (!this.recognizer) return;
+
+    if (changes['tapRequireFailureOf']?.currentValue) {
+      this.recognizer.requireFailureOf(changes['tapRequireFailureOf'].currentValue);
+    }
+    if (changes['tapAllowSimultaneous']?.currentValue) {
+      this.recognizer.allowSimultaneous(changes['tapAllowSimultaneous'].currentValue);
+    }
   }
 
   ngOnDestroy(): void {

@@ -2,9 +2,11 @@ import {
   Directive,
   EventEmitter,
   Input,
+  OnChanges,
   OnDestroy,
   OnInit,
   Output,
+  SimpleChanges,
   inject,
 } from '@angular/core';
 import { RotateRecognizer } from 'fngr/rotate';
@@ -16,7 +18,7 @@ import { FngrDirective } from './fngr.directive';
   standalone: true,
   exportAs: 'fngrRotate',
 })
-export class FngrRotateDirective implements OnInit, OnDestroy {
+export class FngrRotateDirective implements OnInit, OnChanges, OnDestroy {
   private fngr = inject(FngrDirective);
   recognizer!: RotateRecognizer;
 
@@ -39,14 +41,18 @@ export class FngrRotateDirective implements OnInit, OnDestroy {
       onRotatecancel: (e) => this.rotatecancel.emit(e),
     });
 
-    if (this.rotateRequireFailureOf) {
-      this.recognizer.requireFailureOf(this.rotateRequireFailureOf);
-    }
-    if (this.rotateAllowSimultaneous) {
-      this.recognizer.allowSimultaneous(this.rotateAllowSimultaneous);
-    }
-
     this.fngr.managerRef.add(this.recognizer);
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (!this.recognizer) return;
+
+    if (changes['rotateRequireFailureOf']?.currentValue) {
+      this.recognizer.requireFailureOf(changes['rotateRequireFailureOf'].currentValue);
+    }
+    if (changes['rotateAllowSimultaneous']?.currentValue) {
+      this.recognizer.allowSimultaneous(changes['rotateAllowSimultaneous'].currentValue);
+    }
   }
 
   ngOnDestroy(): void {

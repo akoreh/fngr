@@ -2,9 +2,11 @@ import {
   Directive,
   EventEmitter,
   Input,
+  OnChanges,
   OnDestroy,
   OnInit,
   Output,
+  SimpleChanges,
   inject,
 } from '@angular/core';
 import { PinchRecognizer } from 'fngr/pinch';
@@ -16,7 +18,7 @@ import { FngrDirective } from './fngr.directive';
   standalone: true,
   exportAs: 'fngrPinch',
 })
-export class FngrPinchDirective implements OnInit, OnDestroy {
+export class FngrPinchDirective implements OnInit, OnChanges, OnDestroy {
   private fngr = inject(FngrDirective);
   recognizer!: PinchRecognizer;
 
@@ -39,14 +41,18 @@ export class FngrPinchDirective implements OnInit, OnDestroy {
       onPinchcancel: (e) => this.pinchcancel.emit(e),
     });
 
-    if (this.pinchRequireFailureOf) {
-      this.recognizer.requireFailureOf(this.pinchRequireFailureOf);
-    }
-    if (this.pinchAllowSimultaneous) {
-      this.recognizer.allowSimultaneous(this.pinchAllowSimultaneous);
-    }
-
     this.fngr.managerRef.add(this.recognizer);
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (!this.recognizer) return;
+
+    if (changes['pinchRequireFailureOf']?.currentValue) {
+      this.recognizer.requireFailureOf(changes['pinchRequireFailureOf'].currentValue);
+    }
+    if (changes['pinchAllowSimultaneous']?.currentValue) {
+      this.recognizer.allowSimultaneous(changes['pinchAllowSimultaneous'].currentValue);
+    }
   }
 
   ngOnDestroy(): void {
