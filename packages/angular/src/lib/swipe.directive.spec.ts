@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FngrDirective } from './fngr.directive';
 import { FngrSwipeDirective } from './swipe.directive';
@@ -11,7 +11,6 @@ import type { SwipeEvent } from 'fngr';
   imports: [FngrDirective, FngrSwipeDirective],
 })
 class SwipeHostComponent {
-  @ViewChild(FngrSwipeDirective) directive!: FngrSwipeDirective;
   lastEvent?: SwipeEvent;
   onSwipe(e: SwipeEvent): void {
     this.lastEvent = e;

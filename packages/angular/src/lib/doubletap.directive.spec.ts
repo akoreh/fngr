@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FngrDirective } from './fngr.directive';
 import { FngrDoubleTapDirective } from './doubletap.directive';
@@ -11,7 +11,6 @@ import type { DoubleTapEvent } from 'fngr';
   imports: [FngrDirective, FngrDoubleTapDirective],
 })
 class DoubleTapHostComponent {
-  @ViewChild(FngrDoubleTapDirective) directive!: FngrDoubleTapDirective;
   lastEvent?: DoubleTapEvent;
   onDoubleTap(e: DoubleTapEvent): void {
     this.lastEvent = e;

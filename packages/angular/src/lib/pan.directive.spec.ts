@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FngrDirective } from './fngr.directive';
 import { FngrPanDirective } from './pan.directive';
@@ -11,7 +11,6 @@ import type { PanEvent } from 'fngr';
   imports: [FngrDirective, FngrPanDirective],
 })
 class PanHostComponent {
-  @ViewChild(FngrPanDirective) directive!: FngrPanDirective;
   startEvent?: PanEvent;
   moveEvent?: PanEvent;
   endEvent?: PanEvent;

@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FngrDirective } from './fngr.directive';
 import { FngrTapDirective } from './tap.directive';
@@ -11,7 +11,6 @@ import type { TapEvent } from 'fngr';
   imports: [FngrDirective, FngrTapDirective],
 })
 class TapHostComponent {
-  @ViewChild(FngrTapDirective) directive!: FngrTapDirective;
   lastEvent?: TapEvent;
   onTap(e: TapEvent): void {
     this.lastEvent = e;
@@ -92,5 +91,11 @@ describe('FngrTapDirective', () => {
       const fixture = TestBed.createComponent(MissingFngrHostComponent);
       fixture.detectChanges();
     }).toThrow();
+  });
+
+  it('should not crash when destroyed before ngOnInit', () => {
+    const fixture = TestBed.createComponent(TapHostComponent);
+    // Destroy WITHOUT calling detectChanges — ngOnInit never runs, recognizer is undefined
+    expect(() => fixture.destroy()).not.toThrow();
   });
 });

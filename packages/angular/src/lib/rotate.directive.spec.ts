@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FngrDirective } from './fngr.directive';
 import { FngrRotateDirective } from './rotate.directive';
@@ -11,7 +11,6 @@ import type { RotateEvent } from 'fngr';
   imports: [FngrDirective, FngrRotateDirective],
 })
 class RotateHostComponent {
-  @ViewChild(FngrRotateDirective) directive!: FngrRotateDirective;
   startEvent?: RotateEvent;
   moveEvent?: RotateEvent;
   endEvent?: RotateEvent;

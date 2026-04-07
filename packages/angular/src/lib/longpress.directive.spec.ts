@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { FngrDirective } from './fngr.directive';
 import { FngrLongPressDirective } from './longpress.directive';
@@ -11,7 +11,6 @@ import type { LongPressEvent } from 'fngr';
   imports: [FngrDirective, FngrLongPressDirective],
 })
 class LongPressHostComponent {
-  @ViewChild(FngrLongPressDirective) directive!: FngrLongPressDirective;
   pressEvent?: LongPressEvent;
   upEvent?: LongPressEvent;
   onLongPress(e: LongPressEvent): void {

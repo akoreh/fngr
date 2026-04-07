@@ -59,6 +59,7 @@ export class FngrPanDirective implements OnInit, OnChanges, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    if (!this.recognizer) return;
     this.fngr.managerRef.remove(this.recognizer);
     this.recognizer.destroy();
   }
