@@ -409,6 +409,43 @@ After terminal states (`Recognized`, `Failed`, `Ended`, `Cancelled`), recognizer
 
 ---
 
+## Angular Integration
+
+`fngr-angular` provides standalone Angular directives for every gesture. Install alongside the core library:
+
+```
+npm install fngr fngr-angular
+```
+
+Add the `fngr` parent directive to an element, then attach gesture directives:
+
+```ts
+import { FngrDirective, FngrTapDirective } from 'fngr-angular';
+
+@Component({
+  imports: [FngrDirective, FngrTapDirective],
+  template: `<button fngr fngrTap (tap)="onTap($event)">Tap me</button>`,
+})
+export class MyComponent {
+  onTap(e: TapEvent) { console.log('tapped'); }
+}
+```
+
+Directives: `FngrTapDirective` (`[fngrTap]`), `FngrDoubleTapDirective` (`[fngrDoubleTap]`), `FngrLongPressDirective` (`[fngrLongPress]`), `FngrSwipeDirective` (`[fngrSwipe]`), `FngrPanDirective` (`[fngrPan]`), `FngrPinchDirective` (`[fngrPinch]`), `FngrRotateDirective` (`[fngrRotate]`).
+
+Options are passed as inputs (e.g., `[panDirection]="'horizontal'"`). Arbitration uses template refs:
+
+```html
+<div fngr
+     fngrDoubleTap #dtap="fngrDoubleTap" (doubletap)="onDouble($event)"
+     fngrTap [tapRequireFailureOf]="dtap.recognizer" (tap)="onTap($event)">
+</div>
+```
+
+Requires Angular 16+ and fngr ^1.0.0.
+
+---
+
 ## Design Constraints
 
 - PointerEvent only — no Touch/MouseEvent fallbacks

@@ -39,6 +39,7 @@ export default defineConfig({
           { text: 'State Machine', link: '/guides/state-machine' },
           { text: 'Arbitration', link: '/guides/arbitration' },
           { text: 'Custom Recognizers', link: '/guides/custom-recognizers' },
+          { text: 'Angular', link: '/guides/angular' },
         ],
       },
       {
