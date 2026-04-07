@@ -1,0 +1,33 @@
+{
+  "name": "fngr-angular",
+  "version": "1.0.0",
+  "description": "Angular directives for fngr gesture recognition",
+  "license": "MIT",
+  "author": "Koreh Andrei",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/akoreh/fngr.git",
+    "directory": "packages/angular"
+  },
+  "peerDependencies": {
+    "fngr": "^1.0.0",
+    "@angular/core": "^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@angular/compiler": "^19.0.0",
+    "@angular/compiler-cli": "^19.0.0",
+    "@angular/core": "^19.0.0",
+    "@angular/platform-browser": "^19.0.0",
+    "@angular/platform-browser-dynamic": "^19.0.0",
+    "ng-packagr": "^19.0.0",
+    "typescript": "~5.8.0",
+    "jest": "^29.7.0",
+    "jest-preset-angular": "^14.0.0",
+    "@types/jest": "^29.5.0",
+    "zone.js": "~0.15.0"
+  },
+  "scripts": {
+    "build": "ng-packagr -p ng-package.json",
+    "test": "jest"
+  }
+}
